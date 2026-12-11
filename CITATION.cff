@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: "If you use SO-1016 in your work, please cite it as below."
+title: "SO-1016: a 6-DoF robotic arm (+ gripper) based on SO-101"
+url: "https://https://github.com/agafua/SO-ARM1016"
+authors:
+- family-names: "Russinkovskii"
+  given-names: "Vitalii"
+  orcid: "https://orcid.org/0009-0004-5596-0372"
+repository-code: "https://https://github.com/agafua/SO-ARM1016"
+license: Apache-2.0
+version: "0.0.1"
+date-released: "2026-12-10"
+abstract: >-
+  Open-source modification of the SO-101 arm by The Robot Studio.
+  It adds a wrist roll joint for full 6-DoF end-effector pose control,
+  plus the gripper, for both the follower and leader arms.
+keywords:
+  - robotics
+  - robotic arm
+  - 6-DoF
+  - open hardware
+references:
+  - type: generic
+    title: "Standard Open SO-100 & SO-101 Arms"
+    url: "https://github.com/TheRobotStudio/SO-ARM100"
+    repository-code: "https://github.com/TheRobotStudio/SO-ARM100"
+    year: 2024
+    license: Apache-2.0
+    authors:
+      - family-names: "Knight"
+        given-names: "Rob"
+      - family-names: "Kooijmans"
+        given-names: "Pepijn"
+      - family-names: "Cadene"
+        given-names: "Remi"
+      - family-names: "Alibert"
+        given-names: "Simon"
+      - family-names: "Aractingi"
+        given-names: "Michel"
+      - family-names: "Aubakirova"
+        given-names: "Dana"
+      - family-names: "Zouitine"
+        given-names: "Adil"
+      - family-names: "Martino"
+        given-names: "Russi"
+      - family-names: "Palma"
+        given-names: "Steven"
+      - family-names: "Pascal"
+        given-names: "Caroline"
+      - family-names: "Wolf"
+        given-names: "Thomas"
