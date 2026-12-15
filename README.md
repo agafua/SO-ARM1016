@@ -5,7 +5,7 @@
 <img src="./assets/images/so-arm1016-readme.jpg" alt="Side-by-side views of the SO-ARM1016 CAD model and assembled robotic arm" width="100%">
 
 SO-1016 is an open-source modification of the [SO-101](https://github.com/TheRobotStudio/SO-ARM100) robotic arm by The Robot Studio.
-It adds a **wrist roll** joint to the arm, giving the arm itself **6 degrees of freedom**.
+It adds a **wrist yaw** joint to the arm, giving the arm itself **6 degrees of freedom**.
 That means the end effector can reach any position and any orientation in its workspace.
 
 The project includes modifications for **both the follower arm and the leader arm**, so teleoperation stays one-to-one across all joints.
@@ -24,12 +24,12 @@ SO-101 is often described as a "6-DoF arm", but one of those six motors drives t
 The gripper opens and closes; it doesn't move the end effector in space.
 So the arm itself has **5 DoF**, which isn't enough to set an arbitrary 3D position *and* 3D orientation (that takes 6).
 
-SO-1016 adds a wrist roll joint. It has **6 arm DoF + 1 gripper DoF (7 motors)**,
+SO-1016 adds a wrist yaw joint. It has **6 arm DoF + 1 gripper DoF (7 motors)**,
 which makes it a fully 6-DoF manipulator in the usual robotics sense.
 
 ## Features
 - Full 6-DoF end-effector pose control
-- Additional wrist roll joint
+- Additional wrist yaw joint
 - Independent gripper actuation
 - Modified follower arm **and** matching leader arm
 - The new joint uses the same motor as joint 4, so no new motor type is needed
