@@ -1,4 +1,8 @@
-# SO-1016: a 6-DoF arm (+ gripper) based on SO-101
+# SO-ARM1016
+
+## 6-DoF arm (+ gripper) based on SO-101
+
+<img src="./assets/images/so-arm1016-readme.jpg" alt="Side-by-side views of the SO-ARM1016 CAD model and assembled robotic arm" width="100%">
 
 SO-1016 is an open-source modification of the [SO-101](https://github.com/TheRobotStudio/SO-ARM100) robotic arm by The Robot Studio.
 It adds a **wrist roll** joint to the arm, giving the arm itself **6 degrees of freedom**.
