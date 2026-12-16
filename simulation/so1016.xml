@@ -1,0 +1,167 @@
+<mujoco model="so1016">
+  <compiler angle="radian" meshdir="meshes" autolimits="true"/>
+
+  <option integrator="implicitfast" timestep="0.002"/>
+
+  <default>
+    <default class="so1016">
+      <joint type="hinge" axis="0 0 1" damping="0.05" frictionloss="0.02" armature="0.005"/>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+      </default>
+      <default class="collision">
+        <geom type="mesh" group="3" rgba="0.2 0.6 0.9 0.35"/>
+      </default>
+      <default class="sts3215">
+        <position kp="18.0" kv="0.8" forcerange="-3.0 3.0"/>
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    <material name="pla_holder" rgba="0.86 0.86 0.88 1.0" specular="0.25" shininess="0.3"/>
+    <material name="servo_dark" rgba="0.16 0.16 0.18 1.0" specular="0.4" shininess="0.5"/>
+    <material name="camera_body" rgba="0.10 0.10 0.12 1.0" specular="0.5" shininess="0.6"/>
+    <material name="cv_marker" rgba="0.16 0.16 0.18 1.0" specular="0.1" shininess="0.1"/>
+
+    <mesh name="base_so101" file="base_so101.stl"/>
+    <mesh name="base_motor_holder_so101" file="base_motor_holder_so101.stl"/>
+    <mesh name="simplified_motor" file="simplified_motor.stl"/>
+    <mesh name="rotation_pitch_so101" file="rotation_pitch_so101.stl"/>
+    <mesh name="motor_holder_so101_base" file="motor_holder_so101_base.stl"/>
+    <mesh name="upper_arm_so101" file="upper_arm_so101.stl"/>
+    <mesh name="under_arm_so101" file="under_arm_so101.stl"/>
+    <mesh name="motor_holder_so101_wrist" file="motor_holder_so101_wrist.stl"/>
+    <mesh name="wrist_pitch_SO1016" file="wrist_pitch_SO1016.stl"/>
+    <mesh name="motor_holder_so1016_wrist_yaw" file="motor_holder_so1016_wrist_yaw.stl"/>
+    <mesh name="wrist_yaw_so1016" file="wrist_yaw_so1016.stl"/>
+    <mesh name="stopper_so1016_follower" file="stopper_so1016_follower.stl"/>
+    <mesh name="wrist_roll_follower_so101" file="wrist_roll_follower_so101.stl"/>
+    <mesh name="camera_mount_so1016" file="camera_mount_so1016.stl"/>
+    <mesh name="camera_cover_so1016" file="camera_cover_so1016.stl"/>
+    <mesh name="simplified_camera" file="simplified_camera.stl"/>
+    <mesh name="aruco_marker_id_7" file="aruco_marker_id_7.stl"/>
+    <mesh name="moving_jaw_so101" file="moving_jaw_so101.stl"/>
+  </asset>
+
+  <!--
+    Coordinate frame convention (matches so1016.urdf):
+    Each moving body (link_1 .. link_7) is oriented so its local +Z axis
+    ([0, 0, 1]) is its revolute joint axis. Each body's mesh geoms carry
+    T_world_link^-1 so all CAD-frame STL meshes align cleanly at q = 0.
+  -->
+  <worldbody>
+    <body name="base_link" pos="0 0 0" childclass="so1016">
+      <inertial pos="-0.00021666959 0.025476973 0.031779862" mass="0.201422" fullinertia="1.90136806e-04 1.86459617e-04 1.92435981e-04 7.30943953e-07 -9.30906517e-08 -8.67733836e-06"/>
+      <geom name="base_so101_visual" class="visual" mesh="base_so101" material="pla_holder"/>
+      <geom name="base_so101_collision" class="collision" mesh="base_so101"/>
+      <geom name="base_motor_holder_so101_visual" class="visual" mesh="base_motor_holder_so101" material="pla_holder"/>
+      <geom name="base_motor_holder_so101_collision" class="collision" mesh="base_motor_holder_so101"/>
+      <geom name="simplified_motor_1_visual" class="visual" pos="0 0 0.0466" mesh="simplified_motor" material="servo_dark"/>
+      <geom name="simplified_motor_1_collision" class="collision" pos="0 0 0.0466" mesh="simplified_motor"/>
+      <body name="link_1" pos="0 0 0.0466" quat="0 1 0 0">
+        <joint name="joint_1" pos="0 0 0" axis="0 0 1" range="-1.919862 1.919862"/>
+        <inertial pos="-4.7984518e-05 0.031072043 -0.033414778" mass="0.137093" fullinertia="1.38377961e-04 1.37875013e-04 3.54246534e-05 -6.42629454e-08 9.81169902e-08 3.54645455e-06"/>
+        <geom name="rotation_pitch_so101_visual" class="visual" pos="0 0 0.0466" quat="0 1 0 0" mesh="rotation_pitch_so101" material="pla_holder"/>
+        <geom name="rotation_pitch_so101_collision" class="collision" pos="0 0 0.0466" quat="0 1 0 0" mesh="rotation_pitch_so101"/>
+        <geom name="simplified_motor_2_visual" class="visual" pos="0 0.0306 -0.0724" quat="0.5 0.5 -0.5 -0.5" mesh="simplified_motor" material="servo_dark"/>
+        <geom name="simplified_motor_2_collision" class="collision" pos="0 0.0306 -0.0724" quat="0.5 0.5 -0.5 -0.5" mesh="simplified_motor"/>
+        <geom name="motor_holder_so101_base_visual" class="visual" pos="0 0 0.0466" quat="0 1 0 0" mesh="motor_holder_so101_base" material="pla_holder"/>
+        <geom name="motor_holder_so101_base_collision" class="collision" pos="0 0 0.0466" quat="0 1 0 0" mesh="motor_holder_so101_base"/>
+        <body name="link_2" pos="0 0.0306 -0.0724" quat="0.5 -0.5 0.5 -0.5">
+          <joint name="joint_2" pos="0 0 0" axis="0 0 1" range="-0.350000 2.792527"/>
+          <inertial pos="0.077134615 0.0046010458 2.555488e-05" mass="0.172361" fullinertia="7.46813320e-05 2.92889566e-04 2.65951250e-04 -2.84518119e-05 6.13860951e-07 -5.37119419e-08"/>
+          <geom name="upper_arm_so101_visual" class="visual" pos="0.0306 -0.119 0" quat="0.5 -0.5 -0.5 -0.5" mesh="upper_arm_so101" material="pla_holder"/>
+          <geom name="upper_arm_so101_collision" class="collision" pos="0.0306 -0.119 0" quat="0.5 -0.5 -0.5 -0.5" mesh="upper_arm_so101"/>
+          <geom name="simplified_motor_3_visual" class="visual" pos="0.1126 0.028 0" quat="0 -1 0 0" mesh="simplified_motor" material="servo_dark"/>
+          <geom name="simplified_motor_3_collision" class="collision" pos="0.1126 0.028 0" quat="0 -1 0 0" mesh="simplified_motor"/>
+          <body name="link_3" pos="0.1126 0.028 0">
+            <joint name="joint_3" pos="0 0 0" axis="0 0 1" range="-2.792527 0.050000"/>
+            <inertial pos="-0.082890298 0.0019470413 -0.00015230281" mass="0.161778" fullinertia="5.35480350e-05 2.96737791e-04 2.64310816e-04 1.17208679e-05 2.56700701e-06 -8.80993169e-08"/>
+            <geom name="under_arm_so101_visual" class="visual" pos="-0.082 -0.147 0" quat="0.5 -0.5 -0.5 -0.5" mesh="under_arm_so101" material="pla_holder"/>
+            <geom name="under_arm_so101_collision" class="collision" pos="-0.082 -0.147 0" quat="0.5 -0.5 -0.5 -0.5" mesh="under_arm_so101"/>
+            <geom name="simplified_motor_4_visual" class="visual" pos="-0.135 0.005 0" quat="0 -0.707106781186547 -0.707106781186548 0" mesh="simplified_motor" material="servo_dark"/>
+            <geom name="simplified_motor_4_collision" class="collision" pos="-0.135 0.005 0" quat="0 -0.707106781186547 -0.707106781186548 0" mesh="simplified_motor"/>
+            <geom name="motor_holder_so101_wrist_visual" class="visual" pos="-0.082 -0.147 0" quat="0.5 -0.5 -0.5 -0.5" mesh="motor_holder_so101_wrist" material="pla_holder"/>
+            <geom name="motor_holder_so101_wrist_collision" class="collision" pos="-0.082 -0.147 0" quat="0.5 -0.5 -0.5 -0.5" mesh="motor_holder_so101_wrist"/>
+            <body name="link_4" pos="-0.135 0.005 0">
+              <joint name="joint_4" pos="0 0 0" axis="0 0 1" range="-1.745329 1.745329"/>
+              <inertial pos="-0.020363559 0.036924577 -0.00018514499" mass="0.087972" fullinertia="4.13892495e-05 3.23245273e-05 4.50439167e-05 8.31628891e-06 1.03636219e-07 -1.67120623e-07"/>
+              <geom name="wrist_pitch_SO1016_visual" class="visual" pos="0.053 -0.152 0" quat="0.5 -0.5 -0.5 -0.5" mesh="wrist_pitch_SO1016" material="pla_holder"/>
+              <geom name="wrist_pitch_SO1016_collision" class="collision" pos="0.053 -0.152 0" quat="0.5 -0.5 -0.5 -0.5" mesh="wrist_pitch_SO1016"/>
+              <geom name="simplified_motor_5_visual" class="visual" pos="-0.04 0.043 0" quat="0.5 0.5 0.5 -0.5" mesh="simplified_motor" material="servo_dark"/>
+              <geom name="simplified_motor_5_collision" class="collision" pos="-0.04 0.043 0" quat="0.5 0.5 0.5 -0.5" mesh="simplified_motor"/>
+              <body name="link_5" pos="-0.04 0.043 0" quat="0.5 -0.5 -0.5 -0.5">
+                <joint name="joint_5" pos="0 0 0" axis="0 0 1" range="-2.617994 2.617994"/>
+                <inertial pos="-0.0001525972 -0.0040452978 -0.042740048" mass="0.116255" fullinertia="1.16122109e-04 1.22006709e-04 3.23770207e-05 -9.15288047e-08 9.23969760e-08 1.37387387e-05"/>
+                <geom name="motor_holder_so1016_wrist_yaw_visual" class="visual" pos="0 0.093 -0.195" mesh="motor_holder_so1016_wrist_yaw" material="pla_holder"/>
+                <geom name="motor_holder_so1016_wrist_yaw_collision" class="collision" pos="0 0.093 -0.195" mesh="motor_holder_so1016_wrist_yaw"/>
+                <geom name="wrist_yaw_so1016_visual" class="visual" pos="0 0.093 -0.195" mesh="wrist_yaw_so1016" material="pla_holder"/>
+                <geom name="wrist_yaw_so1016_collision" class="collision" pos="0 0.093 -0.195" mesh="wrist_yaw_so1016"/>
+                <geom name="simplified_motor_6_visual" class="visual" pos="0 -0.002 -0.043" quat="0 0 0.707106781186548 -0.707106781186547" mesh="simplified_motor" material="servo_dark"/>
+                <geom name="simplified_motor_6_collision" class="collision" pos="0 -0.002 -0.043" quat="0 0 0.707106781186548 -0.707106781186547" mesh="simplified_motor"/>
+                <geom name="stopper_so1016_follower_visual" class="visual" pos="0 0.093 -0.195" mesh="stopper_so1016_follower" material="pla_holder"/>
+                <geom name="stopper_so1016_follower_collision" class="collision" pos="0 0.093 -0.195" mesh="stopper_so1016_follower"/>
+                <body name="link_6" pos="0 -0.002 -0.043" quat="0.707106781186548 -0.707106781186547 0 0">
+                  <joint name="joint_6" pos="0 0 0" axis="0 0 1" range="-2.792527 2.792527"/>
+                  <inertial pos="0.0031919937 -0.0049958575 -0.045460861" mass="0.122481" fullinertia="7.60473323e-05 6.91629238e-05 7.86592789e-05 -1.78831015e-06 9.86925346e-06 -4.46841471e-06"/>
+                  <geom name="wrist_roll_follower_so101_visual" class="visual" pos="0 0.152 0.095" quat="0.707106781186548 0.707106781186547 0 0" mesh="wrist_roll_follower_so101" material="pla_holder"/>
+                  <geom name="wrist_roll_follower_so101_collision" class="collision" pos="0 0.152 0.095" quat="0.707106781186548 0.707106781186547 0 0" mesh="wrist_roll_follower_so101"/>
+                  <geom name="simplified_motor_7_visual" class="visual" pos="-0.02 -0.001 -0.042" quat="0.5 0.5 0.5 -0.5" mesh="simplified_motor" material="servo_dark"/>
+                  <geom name="simplified_motor_7_collision" class="collision" pos="-0.02 -0.001 -0.042" quat="0.5 0.5 0.5 -0.5" mesh="simplified_motor"/>
+                  <geom name="camera_mount_so1016_visual" class="visual" pos="0 0.152 0.095" quat="0.707106781186548 0.707106781186547 0 0" mesh="camera_mount_so1016" material="pla_holder"/>
+                  <geom name="camera_mount_so1016_collision" class="collision" pos="0 0.152 0.095" quat="0.707106781186548 0.707106781186547 0 0" mesh="camera_mount_so1016"/>
+                  <geom name="camera_cover_so1016_visual" class="visual" pos="0 0.152 0.095" quat="0.707106781186548 0.707106781186547 0 0" mesh="camera_cover_so1016" material="pla_holder"/>
+                  <geom name="camera_cover_so1016_collision" class="collision" pos="0 0.152 0.095" quat="0.707106781186548 0.707106781186547 0 0" mesh="camera_cover_so1016"/>
+                  <body name="camera_board_link" pos="0 -0.06392 -0.05423" quat="0.353553390593274 0.612372435695794 0.612372435695795 -0.353553390593274">
+                    <inertial pos="0.0032982031 3.8726931e-06 -3.8765067e-06" mass="0.015000" fullinertia="1.56377532e-06 1.30783834e-06 1.33279578e-06 3.13583757e-10 -1.65692376e-10 -2.71475918e-10"/>
+                    <geom name="simplified_camera_visual" class="visual" mesh="simplified_camera" material="camera_body"/>
+                    <geom name="simplified_camera_collision" class="collision" mesh="simplified_camera"/>
+                  </body>
+                  <body name="cv_marker_link" pos="0 -0.0672 -0.0485" quat="0.353553390593274 0.612372435695794 -0.612372435695795 0.353553390593274">
+                    <inertial pos="0.0001 0.00019 0" mass="0.000100" diaginertia="1e-09 1e-09 1e-09"/>
+                    <geom name="aruco_marker_id_7_visual" class="visual" mesh="aruco_marker_id_7" material="cv_marker"/>
+                  </body>
+                  <!-- Pinching gripper TCP frame: xyz=[0.004, 0, -0.12], rpy=[pi, 0, 0] (+Z approach outward) -->
+                  <body name="grasp_frame" pos="0.004 0 -0.12" quat="0 1 0 0"/>
+                  <body name="link_7" pos="-0.02 -0.001 -0.042" quat="0.707106781186548 -0.707106781186547 0 0">
+                    <joint name="joint_7" pos="0 0 0" axis="0 0 1" range="-1.850000 0.250000"/>
+                    <inertial pos="-0.03023939 0.001655941 0.0013730315" mass="0.020844" fullinertia="3.28262917e-06 1.14323966e-05 9.12694585e-06 5.58053036e-07 -1.89029694e-07 9.93142817e-09"/>
+                    <geom name="moving_jaw_so101_visual" class="visual" pos="0.02 -0.137 0.153" quat="0 1 0 0" mesh="moving_jaw_so101" material="pla_holder"/>
+                    <geom name="moving_jaw_so101_collision" class="collision" pos="0.02 -0.137 0.153" quat="0 1 0 0" mesh="moving_jaw_so101"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="base_link" body2="link_1"/>
+    <exclude body1="link_1" body2="link_2"/>
+    <exclude body1="link_2" body2="link_3"/>
+    <exclude body1="link_3" body2="link_4"/>
+    <exclude body1="link_4" body2="link_5"/>
+    <exclude body1="link_5" body2="link_6"/>
+    <exclude body1="link_6" body2="link_7"/>
+    <exclude body1="link_6" body2="camera_board_link"/>
+  </contact>
+
+  <actuator>
+    <position name="joint_1" class="sts3215" joint="joint_1" ctrlrange="-1.919862 1.919862"/>
+    <position name="joint_2" class="sts3215" joint="joint_2" ctrlrange="-0.350000 2.792527"/>
+    <position name="joint_3" class="sts3215" joint="joint_3" ctrlrange="-2.792527 0.050000"/>
+    <position name="joint_4" class="sts3215" joint="joint_4" ctrlrange="-1.745329 1.745329"/>
+    <position name="joint_5" class="sts3215" joint="joint_5" ctrlrange="-2.617994 2.617994"/>
+    <position name="joint_6" class="sts3215" joint="joint_6" ctrlrange="-2.792527 2.792527"/>
+    <position name="joint_7" class="sts3215" joint="joint_7" ctrlrange="-1.850000 0.250000"/>
+  </actuator>
+
+  <keyframe>
+    <key name="zero" qpos="0 0 0 0 0 0 0" ctrl="0 0 0 0 0 0 0"/>
+    <key name="ready" qpos="0 0.9 -1.1 0.5 0 0 -1.2" ctrl="0 0.9 -1.1 0.5 0 0 -1.2"/>
+  </keyframe>
+</mujoco>

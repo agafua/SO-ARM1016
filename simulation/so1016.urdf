@@ -1,0 +1,594 @@
+<?xml version="1.0"?>
+<robot name="so1016">
+
+  <!-- Materials -->
+  <material name="pla_holder">
+    <color rgba="0.86 0.86 0.88 1.0"/>
+  </material>
+  <material name="servo_dark">
+    <color rgba="0.16 0.16 0.18 1.0"/>
+  </material>
+  <material name="camera_body">
+    <color rgba="0.1 0.1 0.12 1.0"/>
+  </material>
+  <material name="cv_marker">
+    <color rgba="0.16 0.16 0.18 1.0"/>
+  </material>
+
+  <!--
+    Coordinate frame convention:
+    All STL meshes in meshes/ are in meters in the common CAD world (base_link)
+    frame at zero joint angles q = 0. Each moving link frame (link_1 .. link_7)
+    is oriented so that its local +Z axis ([0, 0, 1]) is its rotation axis:
+      - base_link: origin [0, 0, 0] (fixed)
+      - link_1:    world origin [0, 0, 0.0466],       world axis [0, 0, -1]
+      - link_2:    world origin [0, -0.0306, 0.119],  world axis [1, 0, 0]
+      - link_3:    world origin [0, 0.082, 0.147],    world axis [1, 0, 0]
+      - link_4:    world origin [0, -0.053, 0.152],   world axis [1, 0, 0]
+      - link_5:    world origin [0, -0.093, 0.195],   world axis [0, 0, 1]
+      - link_6:    world origin [0, -0.095, 0.152],   world axis [0, 1, 0]
+      - link_7:    world origin [-0.02, -0.137, 0.153], world axis [0, 0, -1]
+    Each link's visual/collision mesh origin is T_world_link^-1 so all meshes
+    align cleanly at q = 0.
+  -->
+
+  <!-- ==================== base_link ==================== -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-0.00021666959 0.025476973 0.031779862" rpy="0 0 0"/>
+      <mass value="0.201422"/>
+      <inertia
+        ixx="1.90136806e-04" ixy="7.30943953e-07" ixz="-9.30906517e-08"
+        iyy="1.86459617e-04" iyz="-8.67733836e-06"
+        izz="1.92435981e-04"/>
+    </inertial>
+
+    <visual name="base_so101_visual">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/base_so101.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="pla_holder"/>
+    </visual>
+    <collision name="base_so101_collision">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/base_so101.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+
+    <visual name="base_motor_holder_so101_visual">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/base_motor_holder_so101.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="pla_holder"/>
+    </visual>
+    <collision name="base_motor_holder_so101_collision">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/base_motor_holder_so101.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+
+    <visual name="simplified_motor_1_visual">
+      <origin xyz="0 0 0.0466" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/simplified_motor.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="servo_dark"/>
+    </visual>
+    <collision name="simplified_motor_1_collision">
+      <origin xyz="0 0 0.0466" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/simplified_motor.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ==================== joint_1: base_link -> link_1 ==================== -->
+  <joint name="joint_1" type="revolute">
+    <parent link="base_link"/>
+    <child link="link_1"/>
+    <origin xyz="0 0 0.0466" rpy="3.14159265358979 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.919862" upper="1.919862" effort="3.0" velocity="5.0"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+
+  <!-- ==================== link_1 ==================== -->
+  <link name="link_1">
+    <inertial>
+      <origin xyz="-4.7984518e-05 0.031072043 -0.033414778" rpy="0 0 0"/>
+      <mass value="0.137093"/>
+      <inertia
+        ixx="1.38377961e-04" ixy="-6.42629454e-08" ixz="9.81169902e-08"
+        iyy="1.37875013e-04" iyz="3.54645455e-06"
+        izz="3.54246534e-05"/>
+    </inertial>
+
+    <visual name="rotation_pitch_so101_visual">
+      <origin xyz="0 0 0.0466" rpy="3.14159265358979 0 0"/>
+      <geometry>
+        <mesh filename="meshes/rotation_pitch_so101.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="pla_holder"/>
+    </visual>
+    <collision name="rotation_pitch_so101_collision">
+      <origin xyz="0 0 0.0466" rpy="3.14159265358979 0 0"/>
+      <geometry>
+        <mesh filename="meshes/rotation_pitch_so101.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+
+    <visual name="simplified_motor_2_visual">
+      <origin xyz="0 0.0306 -0.0724" rpy="1.5707963267949 0 -1.5707963267949"/>
+      <geometry>
+        <mesh filename="meshes/simplified_motor.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="servo_dark"/>
+    </visual>
+    <collision name="simplified_motor_2_collision">
+      <origin xyz="0 0.0306 -0.0724" rpy="1.5707963267949 0 -1.5707963267949"/>
+      <geometry>
+        <mesh filename="meshes/simplified_motor.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+
+    <visual name="motor_holder_so101_base_visual">
+      <origin xyz="0 0 0.0466" rpy="3.14159265358979 0 0"/>
+      <geometry>
+        <mesh filename="meshes/motor_holder_so101_base.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="pla_holder"/>
+    </visual>
+    <collision name="motor_holder_so101_base_collision">
+      <origin xyz="0 0 0.0466" rpy="3.14159265358979 0 0"/>
+      <geometry>
+        <mesh filename="meshes/motor_holder_so101_base.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ==================== joint_2: link_1 -> link_2 ==================== -->
+  <joint name="joint_2" type="revolute">
+    <parent link="link_1"/>
+    <child link="link_2"/>
+    <origin xyz="0 0.0306 -0.0724" rpy="-1.5707963267949 0 -1.5707963267949"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.350000" upper="2.792527" effort="3.0" velocity="5.0"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+
+  <!-- ==================== link_2 ==================== -->
+  <link name="link_2">
+    <inertial>
+      <origin xyz="0.077134615 0.0046010458 2.555488e-05" rpy="0 0 0"/>
+      <mass value="0.172361"/>
+      <inertia
+        ixx="7.46813320e-05" ixy="-2.84518119e-05" ixz="6.13860951e-07"
+        iyy="2.92889566e-04" iyz="-5.37119419e-08"
+        izz="2.65951250e-04"/>
+    </inertial>
+
+    <visual name="upper_arm_so101_visual">
+      <origin xyz="0.0306 -0.119 0" rpy="0 -1.5707963267949 -1.5707963267949"/>
+      <geometry>
+        <mesh filename="meshes/upper_arm_so101.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="pla_holder"/>
+    </visual>
+    <collision name="upper_arm_so101_collision">
+      <origin xyz="0.0306 -0.119 0" rpy="0 -1.5707963267949 -1.5707963267949"/>
+      <geometry>
+        <mesh filename="meshes/upper_arm_so101.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+
+    <visual name="simplified_motor_3_visual">
+      <origin xyz="0.1126 0.028 0" rpy="3.14159265358979 0 0"/>
+      <geometry>
+        <mesh filename="meshes/simplified_motor.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="servo_dark"/>
+    </visual>
+    <collision name="simplified_motor_3_collision">
+      <origin xyz="0.1126 0.028 0" rpy="3.14159265358979 0 0"/>
+      <geometry>
+        <mesh filename="meshes/simplified_motor.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ==================== joint_3: link_2 -> link_3 ==================== -->
+  <joint name="joint_3" type="revolute">
+    <parent link="link_2"/>
+    <child link="link_3"/>
+    <origin xyz="0.1126 0.028 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.792527" upper="0.050000" effort="3.0" velocity="5.0"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+
+  <!-- ==================== link_3 ==================== -->
+  <link name="link_3">
+    <inertial>
+      <origin xyz="-0.082890298 0.0019470413 -0.00015230281" rpy="0 0 0"/>
+      <mass value="0.161778"/>
+      <inertia
+        ixx="5.35480350e-05" ixy="1.17208679e-05" ixz="2.56700701e-06"
+        iyy="2.96737791e-04" iyz="-8.80993169e-08"
+        izz="2.64310816e-04"/>
+    </inertial>
+
+    <visual name="under_arm_so101_visual">
+      <origin xyz="-0.082 -0.147 0" rpy="0 -1.5707963267949 -1.5707963267949"/>
+      <geometry>
+        <mesh filename="meshes/under_arm_so101.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="pla_holder"/>
+    </visual>
+    <collision name="under_arm_so101_collision">
+      <origin xyz="-0.082 -0.147 0" rpy="0 -1.5707963267949 -1.5707963267949"/>
+      <geometry>
+        <mesh filename="meshes/under_arm_so101.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+
+    <visual name="simplified_motor_4_visual">
+      <origin xyz="-0.135 0.005 0" rpy="3.14159265358979 0 1.5707963267949"/>
+      <geometry>
+        <mesh filename="meshes/simplified_motor.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="servo_dark"/>
+    </visual>
+    <collision name="simplified_motor_4_collision">
+      <origin xyz="-0.135 0.005 0" rpy="3.14159265358979 0 1.5707963267949"/>
+      <geometry>
+        <mesh filename="meshes/simplified_motor.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+
+    <visual name="motor_holder_so101_wrist_visual">
+      <origin xyz="-0.082 -0.147 0" rpy="0 -1.5707963267949 -1.5707963267949"/>
+      <geometry>
+        <mesh filename="meshes/motor_holder_so101_wrist.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="pla_holder"/>
+    </visual>
+    <collision name="motor_holder_so101_wrist_collision">
+      <origin xyz="-0.082 -0.147 0" rpy="0 -1.5707963267949 -1.5707963267949"/>
+      <geometry>
+        <mesh filename="meshes/motor_holder_so101_wrist.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ==================== joint_4: link_3 -> link_4 ==================== -->
+  <joint name="joint_4" type="revolute">
+    <parent link="link_3"/>
+    <child link="link_4"/>
+    <origin xyz="-0.135 0.005 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.745329" upper="1.745329" effort="3.0" velocity="5.0"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+
+  <!-- ==================== link_4 ==================== -->
+  <link name="link_4">
+    <inertial>
+      <origin xyz="-0.020363559 0.036924577 -0.00018514499" rpy="0 0 0"/>
+      <mass value="0.087972"/>
+      <inertia
+        ixx="4.13892495e-05" ixy="8.31628891e-06" ixz="1.03636219e-07"
+        iyy="3.23245273e-05" iyz="-1.67120623e-07"
+        izz="4.50439167e-05"/>
+    </inertial>
+
+    <visual name="wrist_pitch_SO1016_visual">
+      <origin xyz="0.053 -0.152 0" rpy="0 -1.5707963267949 -1.5707963267949"/>
+      <geometry>
+        <mesh filename="meshes/wrist_pitch_SO1016.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="pla_holder"/>
+    </visual>
+    <collision name="wrist_pitch_SO1016_collision">
+      <origin xyz="0.053 -0.152 0" rpy="0 -1.5707963267949 -1.5707963267949"/>
+      <geometry>
+        <mesh filename="meshes/wrist_pitch_SO1016.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+
+    <visual name="simplified_motor_5_visual">
+      <origin xyz="-0.04 0.043 0" rpy="0 1.5707963267949 -1.5707963267949"/>
+      <geometry>
+        <mesh filename="meshes/simplified_motor.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="servo_dark"/>
+    </visual>
+    <collision name="simplified_motor_5_collision">
+      <origin xyz="-0.04 0.043 0" rpy="0 1.5707963267949 -1.5707963267949"/>
+      <geometry>
+        <mesh filename="meshes/simplified_motor.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ==================== joint_5: link_4 -> link_5 ==================== -->
+  <joint name="joint_5" type="revolute">
+    <parent link="link_4"/>
+    <child link="link_5"/>
+    <origin xyz="-0.04 0.043 0" rpy="0 -1.5707963267949 -1.5707963267949"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.617994" upper="2.617994" effort="3.0" velocity="5.0"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+
+  <!-- ==================== link_5 ==================== -->
+  <link name="link_5">
+    <inertial>
+      <origin xyz="-0.0001525972 -0.0040452978 -0.042740048" rpy="0 0 0"/>
+      <mass value="0.116255"/>
+      <inertia
+        ixx="1.16122109e-04" ixy="-9.15288047e-08" ixz="9.23969760e-08"
+        iyy="1.22006709e-04" iyz="1.37387387e-05"
+        izz="3.23770207e-05"/>
+    </inertial>
+
+    <visual name="motor_holder_so1016_wrist_yaw_visual">
+      <origin xyz="0 0.093 -0.195" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/motor_holder_so1016_wrist_yaw.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="pla_holder"/>
+    </visual>
+    <collision name="motor_holder_so1016_wrist_yaw_collision">
+      <origin xyz="0 0.093 -0.195" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/motor_holder_so1016_wrist_yaw.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+
+    <visual name="wrist_yaw_so1016_visual">
+      <origin xyz="0 0.093 -0.195" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/wrist_yaw_so1016.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="pla_holder"/>
+    </visual>
+    <collision name="wrist_yaw_so1016_collision">
+      <origin xyz="0 0.093 -0.195" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/wrist_yaw_so1016.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+
+    <visual name="simplified_motor_6_visual">
+      <origin xyz="0 -0.002 -0.043" rpy="-1.5707963267949 0 -3.14159265358979"/>
+      <geometry>
+        <mesh filename="meshes/simplified_motor.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="servo_dark"/>
+    </visual>
+    <collision name="simplified_motor_6_collision">
+      <origin xyz="0 -0.002 -0.043" rpy="-1.5707963267949 0 -3.14159265358979"/>
+      <geometry>
+        <mesh filename="meshes/simplified_motor.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+
+    <visual name="stopper_so1016_follower_visual">
+      <origin xyz="0 0.093 -0.195" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/stopper_so1016_follower.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="pla_holder"/>
+    </visual>
+    <collision name="stopper_so1016_follower_collision">
+      <origin xyz="0 0.093 -0.195" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/stopper_so1016_follower.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ==================== joint_6: link_5 -> link_6 ==================== -->
+  <joint name="joint_6" type="revolute">
+    <parent link="link_5"/>
+    <child link="link_6"/>
+    <origin xyz="0 -0.002 -0.043" rpy="-1.5707963267949 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.792527" upper="2.792527" effort="3.0" velocity="5.0"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+
+  <!-- ==================== link_6 ==================== -->
+  <link name="link_6">
+    <inertial>
+      <origin xyz="0.0031919937 -0.0049958575 -0.045460861" rpy="0 0 0"/>
+      <mass value="0.122481"/>
+      <inertia
+        ixx="7.60473323e-05" ixy="-1.78831015e-06" ixz="9.86925346e-06"
+        iyy="6.91629238e-05" iyz="-4.46841471e-06"
+        izz="7.86592789e-05"/>
+    </inertial>
+
+    <visual name="wrist_roll_follower_so101_visual">
+      <origin xyz="0 0.152 0.095" rpy="1.5707963267949 0 0"/>
+      <geometry>
+        <mesh filename="meshes/wrist_roll_follower_so101.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="pla_holder"/>
+    </visual>
+    <collision name="wrist_roll_follower_so101_collision">
+      <origin xyz="0 0.152 0.095" rpy="1.5707963267949 0 0"/>
+      <geometry>
+        <mesh filename="meshes/wrist_roll_follower_so101.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+
+    <visual name="simplified_motor_7_visual">
+      <origin xyz="-0.02 -0.001 -0.042" rpy="0 1.5707963267949 -1.5707963267949"/>
+      <geometry>
+        <mesh filename="meshes/simplified_motor.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="servo_dark"/>
+    </visual>
+    <collision name="simplified_motor_7_collision">
+      <origin xyz="-0.02 -0.001 -0.042" rpy="0 1.5707963267949 -1.5707963267949"/>
+      <geometry>
+        <mesh filename="meshes/simplified_motor.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+
+    <visual name="camera_mount_so1016_visual">
+      <origin xyz="0 0.152 0.095" rpy="1.5707963267949 0 0"/>
+      <geometry>
+        <mesh filename="meshes/camera_mount_so1016.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="pla_holder"/>
+    </visual>
+    <collision name="camera_mount_so1016_collision">
+      <origin xyz="0 0.152 0.095" rpy="1.5707963267949 0 0"/>
+      <geometry>
+        <mesh filename="meshes/camera_mount_so1016.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+
+    <visual name="camera_cover_so1016_visual">
+      <origin xyz="0 0.152 0.095" rpy="1.5707963267949 0 0"/>
+      <geometry>
+        <mesh filename="meshes/camera_cover_so1016.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="pla_holder"/>
+    </visual>
+    <collision name="camera_cover_so1016_collision">
+      <origin xyz="0 0.152 0.095" rpy="1.5707963267949 0 0"/>
+      <geometry>
+        <mesh filename="meshes/camera_cover_so1016.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ==================== camera_board_joint: link_6 -> camera_board_link (fixed) ==================== -->
+  <!--
+    World transform at q = 0: rotate -90 deg about world Z, then +30 deg about world X,
+    then translate [0, -0.14923, 0.21592]. Relative to link_6:
+    xyz = [0, -0.06392, -0.05423], rpy = [180 deg, 60 deg, 90 deg].
+  -->
+  <joint name="camera_board_joint" type="fixed">
+    <parent link="link_6"/>
+    <child link="camera_board_link"/>
+    <origin xyz="0 -0.06392 -0.05423" rpy="3.14159265358979 1.0471975511966 1.5707963267949"/>
+  </joint>
+
+  <!-- ==================== camera_board_link ==================== -->
+  <link name="camera_board_link">
+    <inertial>
+      <origin xyz="0.0032982031 3.8726931e-06 -3.8765067e-06" rpy="0 0 0"/>
+      <mass value="0.015000"/>
+      <inertia
+        ixx="1.56377532e-06" ixy="3.13583757e-10" ixz="-1.65692376e-10"
+        iyy="1.30783834e-06" iyz="-2.71475918e-10"
+        izz="1.33279578e-06"/>
+    </inertial>
+
+    <visual name="simplified_camera_visual">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/simplified_camera.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="camera_body"/>
+    </visual>
+    <collision name="simplified_camera_collision">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/simplified_camera.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ==================== cv_marker_joint: link_6 -> cv_marker_link (fixed) ==================== -->
+  <!--
+    World transform at q = 0: rotate +90 deg about world Z, then +30 deg about world X,
+    then translate [0.0, -0.1435, 0.2192]. Relative to link_6:
+    xyz = [0, -0.0672, -0.0485], rpy = [180 deg, -60 deg, -90 deg].
+    Visual-only link (no collision mesh).
+  -->
+  <joint name="cv_marker_joint" type="fixed">
+    <parent link="link_6"/>
+    <child link="cv_marker_link"/>
+    <origin xyz="0 -0.0672 -0.0485" rpy="3.14159265358979 -1.0471975511966 -1.5707963267949"/>
+  </joint>
+
+  <!-- ==================== cv_marker_link ==================== -->
+  <link name="cv_marker_link">
+    <inertial>
+      <origin xyz="0.0001 0.00019 0" rpy="0 0 0"/>
+      <mass value="0.000100"/>
+      <inertia
+        ixx="1.0e-09" ixy="0" ixz="0"
+        iyy="1.0e-09" iyz="0"
+        izz="1.0e-09"/>
+    </inertial>
+
+    <visual name="aruco_marker_id_7_visual">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/aruco_marker_id_7.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="cv_marker"/>
+    </visual>
+  </link>
+
+  <!-- ==================== grasp_frame_joint: link_6 -> grasp_frame (fixed) ==================== -->
+  <!--
+    Pinching gripper TCP frame rigidly attached to link_6:
+      xyz = [0.004, 0.0, -0.12] in link_6, rpy = [pi, 0, 0]
+    Orientation: +Z points outward through the jaws (approach direction),
+    +X crosses the jaws, +Y is parallel to the jaw hinge (joint_7).
+  -->
+  <joint name="grasp_frame_joint" type="fixed">
+    <parent link="link_6"/>
+    <child link="grasp_frame"/>
+    <origin xyz="0.004 0.0 -0.12" rpy="3.141592653589793 0 0"/>
+  </joint>
+  <link name="grasp_frame"/>
+
+  <!-- ==================== joint_7: link_6 -> link_7 ==================== -->
+  <joint name="joint_7" type="revolute">
+    <parent link="link_6"/>
+    <child link="link_7"/>
+    <origin xyz="-0.02 -0.001 -0.042" rpy="-1.5707963267949 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.850000" upper="0.250000" effort="3.0" velocity="5.0"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+
+  <!-- ==================== link_7 ==================== -->
+  <link name="link_7">
+    <inertial>
+      <origin xyz="-0.03023939 0.001655941 0.0013730315" rpy="0 0 0"/>
+      <mass value="0.020844"/>
+      <inertia
+        ixx="3.28262917e-06" ixy="5.58053036e-07" ixz="-1.89029694e-07"
+        iyy="1.14323966e-05" iyz="9.93142817e-09"
+        izz="9.12694585e-06"/>
+    </inertial>
+
+    <visual name="moving_jaw_so101_visual">
+      <origin xyz="0.02 -0.137 0.153" rpy="3.14159265358979 0 0"/>
+      <geometry>
+        <mesh filename="meshes/moving_jaw_so101.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="pla_holder"/>
+    </visual>
+    <collision name="moving_jaw_so101_collision">
+      <origin xyz="0.02 -0.137 0.153" rpy="3.14159265358979 0 0"/>
+      <geometry>
+        <mesh filename="meshes/moving_jaw_so101.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+  </link>
+
+</robot>
