@@ -26,7 +26,7 @@ Have your original SO-101 follower ready for disassembly.
 
 ### Install Feetech Servo Tool
 
-Install Feetech Servo Tool on your computer. See [Programming a Feetech Motor](../assembly/hardware/FEETECH_PROGRAMMING.md) for details.
+Install Feetech Servo Tool on your computer. See [Programming a Feetech Motor](./FEETECH_PROGRAMMING.md) for details.
 
 ## Disassemble the SO-101
 
@@ -50,7 +50,7 @@ Straighten joint #4 as shown in Fig. 4 to preserve its range of motion.
 
 Remove the eight M3 screws and detach the wrist roll–pitch link from motor #4.
 
-Do not turn the servo horn on motor #4 after removing the link. If the horn turns about 90° or you are unsure of its position, set motor #4 to position 2047 before reassembly. See [Programming a Feetech Motor](../assembly/hardware/FEETECH_PROGRAMMING.md).
+Do not turn the servo horn on motor #4 after removing the link. If the horn turns about 90° or you are unsure of its position, set motor #4 to position 2047 before reassembly. See [Programming a Feetech Motor](./FEETECH_PROGRAMMING.md).
 
 Unplug the serial bus cable for motor #5 from motor #4.
 
@@ -70,7 +70,7 @@ Unplug the serial bus cable for motor #6 from the port on motor #5.
 
 Move motor #5 (the wrist roll motor) to the midrange position shown in Fig. 7. Do not turn the servo horn afterward.
 
-If the horn turns about 90° or you are unsure of its position, set motor #5 to position 2047 before reassembly. See [Programming a Feetech Motor](../assembly/hardware/FEETECH_PROGRAMMING.md).
+If the horn turns about 90° or you are unsure of its position, set motor #5 to position 2047 before reassembly. See [Programming a Feetech Motor](./FEETECH_PROGRAMMING.md).
 
 <img src="../assets/images/follower-assembly-7.jpg" alt="Fixed jaw aligned with the wrist roll–pitch link at the midpoint of travel" width="100%">
 
@@ -92,7 +92,7 @@ Unscrew the SO-101 follower wrist roll from the servo horn on motor #5.
 4. Remove the motor from the wrist roll–pitch link.
 
 > [!TIP]
-> If the M3 screw is difficult to loosen, connect motor #5 to the controller board and set it to position 2047 (see [Programming a Feetech Motor](../assembly/hardware/FEETECH_PROGRAMMING.md)). Leave the motor powered while you loosen the screw. The motor will try to hold its position, making the screw easier to loosen.
+> If the M3 screw is difficult to loosen, connect motor #5 to the controller board and set it to position 2047 (see [Programming a Feetech Motor](./FEETECH_PROGRAMMING.md)). Leave the motor powered while you loosen the screw. The motor will try to hold its position, making the screw easier to loosen.
 
 <img src="../assets/images/follower-assembly-9.jpg" alt="Servo horn partially lifted off the motor shaft" width="100%">
 
@@ -108,7 +108,7 @@ Disassembly of the SO-101 is complete.
 
 ### Prepare the motors for assembly
 
-For instructions on changing motor IDs and setting positions, see [Programming a Feetech Motor](../assembly/hardware/FEETECH_PROGRAMMING.md).
+For instructions on changing motor IDs and setting positions, see [Programming a Feetech Motor](./FEETECH_PROGRAMMING.md).
 
 1. Change the ID of the original moving jaw motor from #6 to #7.
 2. Change the ID of the original wrist roll motor from #5 to #6. Set it to position 2047 and attach the servo horn in the orientation shown in Fig. 11.
@@ -198,7 +198,7 @@ If you have a camera mount, attach it now.
 
 1. Connect the motors in a daisy chain using the serial bus cables.
 2. Make sure the serial bus cable from motor #1 is connected to the USB board.
-3. Connect to the USB board and verify that Feetech Servo Tool detects all seven motors. See [Programming a Feetech Motor](../assembly/hardware/FEETECH_PROGRAMMING.md).
+3. Connect to the USB board and verify that Feetech Servo Tool detects all seven motors. See [Programming a Feetech Motor](./FEETECH_PROGRAMMING.md).
 4. Position the arm as shown in Fig. 19. Compare each motor’s **[56] Current Position** reading with the approximate values in the table below.
 
 <img src="../assets/images/follower-assembly-19.jpg" alt="Side view of the assembled follower with the arm folded, the forearm horizontal, and the gripper pointing left" width="100%">
